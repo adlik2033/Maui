@@ -1,0 +1,22 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <!-- Основные цвета -->
+    <Color x:Key="Primary">#6200EE</Color>
+    <Color x:Key="PrimaryDark">#3700B3</Color>
+    <Color x:Key="Secondary">#03DAC6</Color>
+    <Color x:Key="Error">#B00020</Color>
+    <Color x:Key="Success">#00C853</Color>
+
+    <!-- Фоны -->
+    <Color x:Key="Background">#FFFFFF</Color>
+    <Color x:Key="CardBackground">#F5F5F5</Color>
+    <Color x:Key="CardBorder">#E0E0E0</Color>
+
+    <!-- Текст -->
+    <Color x:Key="TextPrimary">#000000</Color>
+    <Color x:Key="TextSecondary">#757575</Color>
+    <Color x:Key="TextOnPrimary">#FFFFFF</Color>
+
+</ResourceDictionary>

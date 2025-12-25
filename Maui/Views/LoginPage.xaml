@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Maui.Views.LoginPage"
+             Title="{Binding Title}">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="20" Padding="30">
+
+            <Label Text="BK Store" 
+                   FontSize="32" 
+                   HorizontalOptions="Center" 
+                   FontAttributes="Bold"
+                   TextColor="#6200EE"/>
+
+            <Frame Padding="20" CornerRadius="10" BackgroundColor="#F5F5F5">
+                <VerticalStackLayout Spacing="15">
+
+                    <Label Text="Логин" FontSize="14"/>
+                    <Entry Text="{Binding Login}" 
+                           Placeholder="Введите логин"
+                           IsEnabled="{Binding IsNotBusy}"/>
+
+                    <StackLayout IsVisible="{Binding IsRegisterMode}">
+                        <Label Text="Email" FontSize="14"/>
+                        <Entry Text="{Binding Email}" 
+                               Placeholder="Введите email"
+                               Keyboard="Email"
+                               IsEnabled="{Binding IsNotBusy}"/>
+                    </StackLayout>
+
+                    <Label Text="Пароль" FontSize="14"/>
+                    <Entry Text="{Binding Password}" 
+                           Placeholder="Введите пароль"
+                           IsPassword="True"
+                           IsEnabled="{Binding IsNotBusy}"/>
+
+                    <Label Text="{Binding ErrorMessage}" 
+                           TextColor="Red"
+                           IsVisible="{Binding HasError}"
+                           FontSize="12"/>
+
+                    <Button Text="Войти"
+                            Command="{Binding LoginCommand}"
+                            IsEnabled="{Binding IsNotBusy}"
+                            IsVisible="{Binding IsNotRegisterMode}"
+                            BackgroundColor="#6200EE"
+                            TextColor="White"
+                            HeightRequest="50"
+                            CornerRadius="10"/>
+
+                    <Button Text="Зарегистрироваться"
+                            Command="{Binding RegisterCommand}"
+                            IsEnabled="{Binding IsNotBusy}"
+                            IsVisible="{Binding IsRegisterMode}"
+                            BackgroundColor="#6200EE"
+                            TextColor="White"
+                            HeightRequest="50"
+                            CornerRadius="10"/>
+
+                    <Button Text="Нет аккаунта? Зарегистрироваться"
+                            Command="{Binding ToggleModeCommand}"
+                            IsEnabled="{Binding IsNotBusy}"
+                            IsVisible="{Binding IsNotRegisterMode}"
+                            BackgroundColor="Transparent"
+                            TextColor="#6200EE"
+                            BorderColor="#6200EE"
+                            BorderWidth="1"
+                            HeightRequest="40"
+                            CornerRadius="10"/>
+
+                    <Button Text="Уже есть аккаунт? Войти"
+                            Command="{Binding ToggleModeCommand}"
+                            IsEnabled="{Binding IsNotBusy}"
+                            IsVisible="{Binding IsRegisterMode}"
+                            BackgroundColor="Transparent"
+                            TextColor="#6200EE"
+                            BorderColor="#6200EE"
+                            BorderWidth="1"
+                            HeightRequest="40"
+                            CornerRadius="10"/>
+
+                </VerticalStackLayout>
+            </Frame>
+
+            <ActivityIndicator IsRunning="{Binding IsBusy}" 
+                               IsVisible="{Binding IsBusy}"
+                               HorizontalOptions="Center"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

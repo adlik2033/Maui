@@ -1,0 +1,46 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <!-- Цвета -->
+    <Color x:Key="PrimaryColor">#6200EE</Color>
+    <Color x:Key="PrimaryDarkColor">#3700B3</Color>
+    <Color x:Key="SecondaryColor">#03DAC6</Color>
+    <Color x:Key="ErrorColor">#B00020</Color>
+    <Color x:Key="SuccessColor">#00C853</Color>
+    <Color x:Key="CardBackgroundColor">#F5F5F5</Color>
+    <Color x:Key="CardBorderColor">#E0E0E0</Color>
+    <Color x:Key="TextPrimaryColor">#000000</Color>
+    <Color x:Key="TextSecondaryColor">#757575</Color>
+    <Color x:Key="TextOnPrimaryColor">#FFFFFF</Color>
+
+    <!-- Базовые стили -->
+    <Style TargetType="Label">
+        <Setter Property="TextColor" Value="{StaticResource TextPrimaryColor}" />
+    </Style>
+
+    <Style TargetType="Entry">
+        <Setter Property="BackgroundColor" Value="{StaticResource CardBackgroundColor}" />
+        <Setter Property="TextColor" Value="{StaticResource TextPrimaryColor}" />
+        <Setter Property="PlaceholderColor" Value="{StaticResource TextSecondaryColor}" />
+        <Setter Property="HeightRequest" Value="50" />
+    </Style>
+
+    <Style TargetType="Button">
+        <Setter Property="FontSize" Value="14" />
+        <Setter Property="HeightRequest" Value="50" />
+        <Setter Property="TextColor" Value="{StaticResource TextOnPrimaryColor}" />
+        <Setter Property="BackgroundColor" Value="{StaticResource PrimaryColor}" />
+    </Style>
+
+    <Style TargetType="Frame">
+        <Setter Property="HasShadow" Value="False" />
+        <Setter Property="BorderColor" Value="{StaticResource CardBorderColor}" />
+        <Setter Property="BackgroundColor" Value="{StaticResource CardBackgroundColor}" />
+    </Style>
+
+    <Style TargetType="CollectionView">
+        <Setter Property="BackgroundColor" Value="Transparent" />
+    </Style>
+
+</ResourceDictionary>

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Maui.Views.CategoriesPage"
+             Title="{Binding Title}">
+
+    <Grid>
+        <RefreshView IsRefreshing="{Binding IsBusy}"
+             Command="{Binding LoadCategoriesCommand}">
+            <CollectionView ItemsSource="{Binding CategoriesList}"
+                            SelectionMode="None">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Frame Padding="15" 
+                               CornerRadius="10" 
+                               Margin="10,5"
+                               BackgroundColor="#F5F5F5">
+                            <Grid RowDefinitions="Auto,Auto,Auto">
+
+                                <Label Text="{Binding Name}" 
+                                       FontSize="18" 
+                                       FontAttributes="Bold"
+                                       Grid.Row="0"/>
+
+                                <Label Text="{Binding Description}" 
+                                       FontSize="12"
+                                       LineBreakMode="TailTruncation"
+                                       MaxLines="2"
+                                       Grid.Row="1"
+                                       Margin="0,5,0,0"/>
+
+                                <Label Text="{Binding Items.Count, StringFormat='Товаров: {0}'}" 
+                                       FontSize="11"
+                                       TextColor="Gray"
+                                       Grid.Row="2"
+                                       Margin="0,5,0,0"/>
+
+                            </Grid>
+                        </Frame>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </RefreshView>
+
+        <ActivityIndicator IsRunning="{Binding IsBusy}" 
+                           IsVisible="{Binding IsBusy}"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center"/>
+    </Grid>
+</ContentPage>

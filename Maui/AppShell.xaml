@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       xmlns:views="clr-namespace:Maui.Views"
+       xmlns:admin="clr-namespace:Maui.Views.Admin"
+       x:Class="Maui.AppShell"
+       Title="BK Store">
+
+    <TabBar>
+        <ShellContent Title="Товары"
+                      Icon="store.png"
+                      ContentTemplate="{DataTemplate views:ItemsPage}"
+                      Route="ItemsPage" />
+
+        <ShellContent Title="Категории"
+                      Icon="category.png"
+                      ContentTemplate="{DataTemplate views:CategoriesPage}"
+                      Route="CategoriesPage" />
+
+        <ShellContent Title="Заказы"
+                      Icon="orders.png"
+                      ContentTemplate="{DataTemplate views:OrdersPage}"
+                      Route="OrdersPage" />
+
+        <ShellContent Title="Корзина"
+                      Icon="cart.png"
+                      ContentTemplate="{DataTemplate views:CartPage}"
+                      Route="CartPage" />
+    </TabBar>
+
+    <!-- Админ разделы (скрыты по умолчанию) -->
+    <ShellContent Title="Управление товарами"
+                  ContentTemplate="{DataTemplate admin:AdminItemsPage}"
+                  Route="AdminItemsPage"
+                  IsVisible="False" />
+
+    <ShellContent Title="Управление категориями"
+                  ContentTemplate="{DataTemplate admin:AdminCategoriesPage}"
+                  Route="AdminCategoriesPage"
+                  IsVisible="False" />
+
+    <ShellContent Title="Управление купонами"
+                  ContentTemplate="{DataTemplate admin:AdminCouponsPage}"
+                  Route="AdminCouponsPage"
+                  IsVisible="False" />
+
+</Shell>
